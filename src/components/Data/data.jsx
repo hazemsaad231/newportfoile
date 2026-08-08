@@ -113,62 +113,9 @@ export const Icons = [
  */
 const projectsData = [
 
-    /* ============ Fullstack ============ */
-    {
-        id: 1,
-        category: "fullstack",
-        title: "Atlas Jeddah",
-        img: atlas,
-        link: "https://atlas.tadbeer.sa",
-        gitHub: "",
-        skills: ["React", "Node.js", "Express", "MongoDB", "MapLibre GL", "Tailwind"],
-        description: `An interactive geospatial platform that maps the city of Jeddah in one place. It brings together neighborhood boundaries, public services, development projects and landmarks on a live vector map, with search, category filtering, geolocation and city-wide statistics to give users a clearer view of the city.`,
-    },
-    {
-        id: 2,
-        category: "fullstack",
-        title: "Nabd Alsahal",
-        img: napd,
-        link: "https://nabd.alsahil.edu.sa",
-        gitHub: "",
-        skills: ["React", "Supabase", "React Router", "Tailwind", "Framer Motion"],
-        description: `A website for Nabd Alsahal, providing comprehensive information about the institution's services, programs, and events. The site features a modern design, easy navigation, and responsive layout to enhance user experience and engagement.`,
-    },
-    {
-        id: 3,
-        category: "fullstack",
-        title: "Book store",
-        img: bookStore,
-        link: "https://bookstore-22vp.vercel.app",
-        gitHub: "https://github.com/hazemsaad231/BookStore",
-        skills: ["React", "Supabase", "MUI", "Tailwind", "Framer Motion"],
-        description: `An online bookstore with a full authentication system. Admins can add and remove books and manage orders, while customers can create accounts, add books to favorites and cart, and place or manage their orders easily.`,
-    },
-           {
-        id: 4,
-        category: "fullstack",
-        title: "Rent cars",
-        img: rentCar,
-        link: "https://cars-project-tk9d.vercel.app/",
-        gitHub: "https://github.com/hazemsaad231/cars-project",
-        skills: ["React", "Firebase", "MUI", "Tailwind", "Framer Motion"],
-        description: `A car sales and rental platform where users can browse, search and filter cars, while administrators manage the listings through a dedicated dashboard with full create, update and delete support.`,
-    },
-        {
-        id: 5,
-        category: "fullstack",
-        title: "Platform Portfolio",
-        img: portfoilo,
-        link: "https://portfoliify-three.vercel.app/",
-        gitHub: "https://github.com/hazemsaad231/portfoilo-website",
-        skills: ["Next.js", "Supabase", "Tailwind"],
-        description: `A platform portfolio website built with Next.js, where users can create and publish their own portfolio. It features a sleek design, easy navigation, and a responsive layout to provide an engaging user experience.`,
-    },
+       /* ============ Frontend ============ */
 
 
- 
-
-    /* ============ Frontend ============ */
     {
         id: 8,
         category: "frontend",
@@ -232,7 +179,8 @@ I built the entire front end against a REST API: routing and role-based access c
             },
         ],
     },
-    {
+
+     {
         id: 9,
         category: "frontend",
         title: "Tadbeer Financial Indicators",
@@ -302,7 +250,19 @@ I built the entire front end against a REST API: authentication and role-based r
             },
         ],
     },
+
+    /* ============ Fullstack ============ */
     {
+        id: 1,
+        category: "fullstack",
+        title: "Atlas Jeddah",
+        img: atlas,
+        link: "https://atlas.tadbeer.sa",
+        gitHub: "",
+        skills: ["React", "Node.js", "Express", "MongoDB", "MapLibre GL", "Tailwind"],
+        description: `An interactive geospatial platform that maps the city of Jeddah in one place. It brings together neighborhood boundaries, public services, development projects and landmarks on a live vector map, with search, category filtering, geolocation and city-wide statistics to give users a clearer view of the city.`,
+    },
+      {
         id: 10,
         category: "frontend",
         title: "Tadbeer Website",
@@ -312,6 +272,53 @@ I built the entire front end against a REST API: authentication and role-based r
         skills: ["Next.js", "TypeScript", "Tailwind", "Framer Motion", 'Server-side Rendering'],
         description: `A professional website for Tadbeer Company, built with Next.js. It features a modern design, showcasing the company's services, team, and contact information to attract potential clients.`,
     },
+    {
+        id: 2,
+        category: "fullstack",
+        title: "Nabd Alsahal",
+        img: napd,
+        link: "https://nabd.alsahil.edu.sa",
+        gitHub: "",
+        skills: ["React", "Supabase", "React Router", "Tailwind", "Framer Motion"],
+        description: `A website for Nabd Alsahal, providing comprehensive information about the institution's services, programs, and events. The site features a modern design, easy navigation, and responsive layout to enhance user experience and engagement.`,
+    },
+    {
+        id: 3,
+        category: "fullstack",
+        title: "Book store",
+        img: bookStore,
+        link: "https://bookstore-22vp.vercel.app",
+        gitHub: "https://github.com/hazemsaad231/BookStore",
+        skills: ["React", "Supabase", "MUI", "Tailwind", "Framer Motion"],
+        description: `An online bookstore with a full authentication system. Admins can add and remove books and manage orders, while customers can create accounts, add books to favorites and cart, and place or manage their orders easily.`,
+    },
+           {
+        id: 4,
+        category: "fullstack",
+        title: "Rent cars",
+        img: rentCar,
+        link: "https://cars-project-tk9d.vercel.app/",
+        gitHub: "https://github.com/hazemsaad231/cars-project",
+        skills: ["React", "Firebase", "MUI", "Tailwind", "Framer Motion"],
+        description: `A car sales and rental platform where users can browse, search and filter cars, while administrators manage the listings through a dedicated dashboard with full create, update and delete support.`,
+    },
+        {
+        id: 5,
+        category: "fullstack",
+        title: "Platform Portfolio",
+        img: portfoilo,
+        link: "https://portfoliify-three.vercel.app/",
+        gitHub: "https://github.com/hazemsaad231/portfoilo-website",
+        skills: ["Next.js", "Supabase", "Tailwind"],
+        description: `A platform portfolio website built with Next.js, where users can create and publish their own portfolio. It features a sleek design, easy navigation, and a responsive layout to provide an engaging user experience.`,
+    },
+
+
+ 
+
+ 
+   
+  
     {
         id: 11,
         category: "frontend",

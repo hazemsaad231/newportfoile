@@ -1,22 +1,27 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import {
+  ExternalLink, Github, ArrowUpRight, ArrowRight, Info, ChevronLeft, ChevronRight
+} from 'lucide-react';
 import { projects, hasDetails } from '../Data/data';
 import SectionHeading from '../shared/SectionHeading';
 
+/* شارة التصنيف — كل نوع بلون مختلف عشان يتميز من نظرة واحدة */
+const CATEGORY = {
+  fullstack: {
+    label: 'Full Stack',
+    className: 'bg-primary/90 text-white border-primary',
+  },
+  frontend: {
+    label: 'Frontend',
+    className: 'bg-sky-500/90 text-white border-sky-400',
+  },
+};
+
 const Projects = () => {
-  const [active, setActive] = useState('frontend');
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(3);
-
-  // التابات بتتبني من الـ category الموجودة في الداتا
-  const tabs = [
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'fullstack', label: 'Full Stack' }
-  ].map(tab => ({ ...tab, data: projects.filter(p => p.category === tab.id) }));
-
-  const currentProjects = (tabs.find(t => t.id === active) || tabs[0]).data;
 
   useEffect(() => {
     const handleResize = () => {
@@ -30,98 +35,45 @@ const Projects = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const maxSlide = Math.max(0, currentProjects.length - slidesPerView);
+  const maxSlide = Math.max(0, projects.length - slidesPerView);
 
   // لو الشاشة كبرت والـ slide الحالي بقى برّه الحدود
   useEffect(() => {
     setCurrentSlide(prev => Math.min(prev, maxSlide));
   }, [maxSlide]);
 
-  useEffect(() => {
-    setCurrentSlide(0);
-  }, [active]);
-
   const nextSlide = () => setCurrentSlide(prev => Math.min(prev + 1, maxSlide));
   const prevSlide = () => setCurrentSlide(prev => Math.max(prev - 1, 0));
 
-  const hasCarousel = currentProjects.length > slidesPerView;
+  const hasCarousel = projects.length > slidesPerView;
 
   return (
     <section className="section" id="projects">
       <div className="section-container">
-      {/* ===== Section header ===== */}
-      <SectionHeading
-        title="Projects"
-        subtitle="A selection of things I've designed, built and shipped."
-      />
+        <SectionHeading
+          title="Projects"
+          subtitle="A selection of things I've designed, built and shipped."
+        />
 
-      {/* ===== Tabs ===== */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.15 }}
-        className="flex justify-center mb-8 md:mb-10"
-      >
-        <div className="flex flex-wrap justify-center gap-1 bg-slate-900/60 p-1.5 rounded-full backdrop-blur-md border border-slate-800 shadow-lg shadow-black/40">
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActive(tab.id)}
-              className={`relative px-5 sm:px-7 py-2.5 rounded-full text-sm sm:text-base transition-colors duration-300 ${
-                active === tab.id ? 'text-white' : 'text-slate-400 hover:text-slate-100'
-              }`}
+        <div className="relative">
+          <div className="overflow-hidden -mx-3 py-2">
+            <motion.div
+              className="flex items-stretch"
+              animate={{ x: `-${currentSlide * (100 / slidesPerView)}%` }}
+              transition={{ type: 'spring', stiffness: 300, damping: 32 }}
+              drag={hasCarousel ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.12}
+              onDragEnd={(e, info) => {
+                if (info.offset.x < -60) nextSlide();
+                else if (info.offset.x > 60) prevSlide();
+              }}
             >
-              {active === tab.id && (
-                <motion.div
-                  layoutId="activeProjectTab"
-                  className="absolute inset-0 bg-primary rounded-full shadow-lg shadow-primary/30"
-                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                />
-              )}
-              <span className="font-medium relative z-10 flex items-center gap-2">
-                {tab.label}
-                <span
-                  className={`text-[10px] leading-none px-1.5 py-1 rounded-full transition-colors ${
-                    active === tab.id ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
-                  }`}
-                >
-                  {tab.data.length}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </motion.div>
+              {projects.map((item, index) => {
+                const showDetails = hasDetails(item);
+                const category = CATEGORY[item.category] ?? CATEGORY.frontend;
 
-      {/* ===== Carousel ===== */}
-      <div className="relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35 }}
-            className="relative"
-          >
-            <div className="overflow-hidden -mx-3 py-2">
-              <motion.div
-                className="flex items-stretch"
-                animate={{ x: `-${currentSlide * (100 / slidesPerView)}%` }}
-                transition={{ type: 'spring', stiffness: 300, damping: 32 }}
-                drag={hasCarousel ? 'x' : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.12}
-                onDragEnd={(e, info) => {
-                  if (info.offset.x < -60) nextSlide();
-                  else if (info.offset.x > 60) prevSlide();
-                }}
-              >
-                {currentProjects.map((item, index) => {
-                  const showDetails = hasDetails(item);
-
-                  return (
+                return (
                   <div
                     key={item.id}
                     className="flex-shrink-0 px-3"
@@ -130,7 +82,7 @@ const Projects = () => {
                     <motion.article
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: index * 0.07 }}
+                      transition={{ duration: 0.45, delay: index * 0.06 }}
                       className="group h-full flex flex-col rounded-2xl overflow-hidden
                                  bg-slate-900/70 backdrop-blur-sm border border-slate-800
                                  shadow-lg shadow-black/40 transition-all duration-300
@@ -146,8 +98,15 @@ const Projects = () => {
                           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
                         />
 
-                        {/* تدرّج بيوصّل الصورة بجسم الكارت */}
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
+
+                        {/* شارة التصنيف */}
+                        <span
+                          className={`absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[11px] font-semibold
+                                      uppercase tracking-wide border backdrop-blur-sm ${category.className}`}
+                        >
+                          {category.label}
+                        </span>
 
                         {/* overlay بيظهر عند الـ hover */}
                         <div className="absolute inset-0 flex items-center justify-center gap-3 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -269,66 +228,64 @@ const Projects = () => {
                       </div>
                     </motion.article>
                   </div>
-                  );
-                })}
-              </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+
+          {/* ===== Arrows ===== */}
+          {hasCarousel && (
+            <>
+              <button
+                onClick={prevSlide}
+                disabled={currentSlide === 0}
+                aria-label="Previous projects"
+                className={`hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-6 z-10
+                            w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
+                            items-center justify-center transition-all duration-300 ${
+                              currentSlide === 0
+                                ? 'opacity-30 cursor-not-allowed'
+                                : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
+                            }`}
+              >
+                <ChevronLeft className="w-6 h-6 text-white" />
+              </button>
+
+              <button
+                onClick={nextSlide}
+                disabled={currentSlide === maxSlide}
+                aria-label="Next projects"
+                className={`hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-6 z-10
+                            w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
+                            items-center justify-center transition-all duration-300 ${
+                              currentSlide === maxSlide
+                                ? 'opacity-30 cursor-not-allowed'
+                                : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
+                            }`}
+              >
+                <ChevronRight className="w-6 h-6 text-white" />
+              </button>
+            </>
+          )}
+
+          {/* ===== Dots ===== */}
+          {hasCarousel && (
+            <div className="flex justify-center items-center gap-2 mt-10">
+              {Array.from({ length: maxSlide + 1 }).map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentSlide(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === currentSlide
+                      ? 'bg-primary w-8 shadow-md shadow-primary/50'
+                      : 'bg-slate-700 w-2 hover:bg-slate-500'
+                  }`}
+                />
+              ))}
             </div>
-
-            {/* ===== Arrows ===== */}
-            {hasCarousel && (
-              <>
-                <button
-                  onClick={prevSlide}
-                  disabled={currentSlide === 0}
-                  aria-label="Previous projects"
-                  className={`hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-6 z-10
-                              w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
-                              items-center justify-center transition-all duration-300 ${
-                                currentSlide === 0
-                                  ? 'opacity-30 cursor-not-allowed'
-                                  : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
-                              }`}
-                >
-                  <ChevronLeft className="w-6 h-6 text-white" />
-                </button>
-
-                <button
-                  onClick={nextSlide}
-                  disabled={currentSlide === maxSlide}
-                  aria-label="Next projects"
-                  className={`hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-6 z-10
-                              w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
-                              items-center justify-center transition-all duration-300 ${
-                                currentSlide === maxSlide
-                                  ? 'opacity-30 cursor-not-allowed'
-                                  : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
-                              }`}
-                >
-                  <ChevronRight className="w-6 h-6 text-white" />
-                </button>
-              </>
-            )}
-
-            {/* ===== Dots ===== */}
-            {hasCarousel && (
-              <div className="flex justify-center items-center gap-2 mt-10">
-                {Array.from({ length: maxSlide + 1 }).map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentSlide(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentSlide
-                        ? 'bg-primary w-8 shadow-md shadow-primary/50'
-                        : 'bg-slate-700 w-2 hover:bg-slate-500'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+          )}
+        </div>
       </div>
     </section>
   );
