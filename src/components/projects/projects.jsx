@@ -47,6 +47,29 @@ const Projects = () => {
 
   const hasCarousel = projects.length > slidesPerView;
 
+  /* زر تنقّل — بيتكرر مرتين للديسكتوب (خارج السلايدر) ومرتين للموبايل (تحت مع الـ dots) */
+  const navButton = (direction, extraClass) => {
+    const isPrev = direction === 'prev';
+    const disabled = isPrev ? currentSlide === 0 : currentSlide === maxSlide;
+    const Icon = isPrev ? ChevronLeft : ChevronRight;
+
+    return (
+      <button
+        onClick={isPrev ? prevSlide : nextSlide}
+        disabled={disabled}
+        aria-label={isPrev ? 'Previous projects' : 'Next projects'}
+        className={`flex shrink-0 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
+                    items-center justify-center transition-all duration-300 ${
+                      disabled
+                        ? 'opacity-30 cursor-not-allowed'
+                        : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
+                    } ${extraClass}`}
+      >
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+      </button>
+    );
+  };
+
   return (
     <section className="section" id="projects">
       <div className="section-container">
@@ -233,56 +256,41 @@ const Projects = () => {
             </motion.div>
           </div>
 
-          {/* ===== Arrows ===== */}
+          {/* ===== Arrows (شاشات متوسطة فأكبر — خارج حدود السلايدر) ===== */}
           {hasCarousel && (
             <>
-              <button
-                onClick={prevSlide}
-                disabled={currentSlide === 0}
-                aria-label="Previous projects"
-                className={`hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-6 z-10
-                            w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
-                            items-center justify-center transition-all duration-300 ${
-                              currentSlide === 0
-                                ? 'opacity-30 cursor-not-allowed'
-                                : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
-                            }`}
-              >
-                <ChevronLeft className="w-6 h-6 text-white" />
-              </button>
-
-              <button
-                onClick={nextSlide}
-                disabled={currentSlide === maxSlide}
-                aria-label="Next projects"
-                className={`hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-6 z-10
-                            w-12 h-12 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700
-                            items-center justify-center transition-all duration-300 ${
-                              currentSlide === maxSlide
-                                ? 'opacity-30 cursor-not-allowed'
-                                : 'hover:bg-primary hover:border-primary hover:scale-110 shadow-lg shadow-black/50'
-                            }`}
-              >
-                <ChevronRight className="w-6 h-6 text-white" />
-              </button>
+              {navButton(
+                'prev',
+                'hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-6 z-10 w-12 h-12'
+              )}
+              {navButton(
+                'next',
+                'hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-6 z-10 w-12 h-12'
+              )}
             </>
           )}
 
-          {/* ===== Dots ===== */}
+          {/* ===== Controls: dots + arrows للموبايل ===== */}
           {hasCarousel && (
-            <div className="flex justify-center items-center gap-2 mt-10">
-              {Array.from({ length: maxSlide + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentSlide(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === currentSlide
-                      ? 'bg-primary w-8 shadow-md shadow-primary/50'
-                      : 'bg-slate-700 w-2 hover:bg-slate-500'
-                  }`}
-                />
-              ))}
+            <div className="flex justify-center items-center gap-4 mt-8 sm:mt-10">
+              {navButton('prev', 'sm:hidden w-10 h-10')}
+
+              <div className="flex items-center gap-2">
+                {Array.from({ length: maxSlide + 1 }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === currentSlide
+                        ? 'bg-primary w-8 shadow-md shadow-primary/50'
+                        : 'bg-slate-700 w-2 hover:bg-slate-500'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {navButton('next', 'sm:hidden w-10 h-10')}
             </div>
           )}
         </div>
