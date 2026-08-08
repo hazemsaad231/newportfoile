@@ -3,12 +3,6 @@ import { TypeAnimation } from 'react-type-animation';
 import { Download } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaFacebookSquare, FaWhatsapp } from "react-icons/fa";
 
-const SOCIALS = [
-  { name: 'GitHub',   icon: FaGithub,         href: 'https://github.com/hazemsaad231' },
-  { name: 'LinkedIn', icon: FaLinkedin,       href: 'https://www.linkedin.com/in/hazem-saad-719083282' },
-  { name: 'Facebook', icon: FaFacebookSquare, href: 'https://www.facebook.com/hazem.mahisin' },
-  { name: 'WhatsApp', icon: FaWhatsapp,       href: 'https://wa.me/201062588052' },
-];
 
 const STATS = [
   { value: '2+',  label: 'Years of Experience' },
@@ -64,72 +58,88 @@ const Home = () => {
           </p>
 
           {/* ===== Actions ===== */}
-          <div className="flex flex-wrap items-center gap-4 mb-10">
+          <div className="flex flex-wrap items-center gap-5 mb-10">
             <motion.a
               href="/CV.pdf"
               download="HazemSaad_CV.pdf"
-              whileHover={{ scale: 1.04 }}
+              whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full
-                         bg-primary text-white text-sm font-medium uppercase tracking-wide
-                         shadow-lg shadow-primary/30 hover:bg-primary/85 transition-colors duration-300"
+              className="group relative inline-flex items-center gap-2.5 px-9 py-4 rounded-full
+                         bg-gradient-to-r from-primary to-purple-500 text-white
+                         text-base font-semibold uppercase tracking-wide
+                         ring-2 ring-primary/40 ring-offset-2 ring-offset-slate-950
+                         shadow-[0_0_35px_-5px] shadow-primary/70
+                         hover:shadow-[0_0_50px_-2px] hover:shadow-primary/90
+                         transition-shadow duration-300"
             >
-              <Download size={18} />
+              <span aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-primary/40 blur-xl -z-10
+                               animate-pulse" />
+              <Download size={20} />
               Download CV
             </motion.a>
 
             <motion.a
               href="#projects"
-              whileHover={{ scale: 1.04 }}
+              whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full
-                         border border-slate-700 text-slate-200 text-sm font-medium uppercase tracking-wide
-                         hover:border-primary hover:text-white transition-colors duration-300"
+              className="inline-flex items-center gap-2.5 px-10 py-4 rounded-full
+                         border-2 border-primary/60 bg-primary/10 backdrop-blur-sm
+                         text-white text-base font-semibold uppercase tracking-wide
+                         shadow-[0_0_25px_-8px] shadow-primary/60
+                         hover:bg-primary/20 hover:border-primary
+                         hover:shadow-[0_0_40px_-6px] hover:shadow-primary/80
+                         transition-all duration-300"
             >
               View Work
             </motion.a>
 
-            <div className="flex items-center gap-2 sm:ml-2">
-              {SOCIALS.map(({ name, icon: Icon, href }) => (
-                <motion.a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  whileHover={{ y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-11 h-11 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center
-                             text-slate-400 hover:text-primary hover:border-primary/50 transition-colors duration-300"
-                >
-                  <Icon size={20} />
-                </motion.a>
-              ))}
-            </div>
           </div>
         </motion.div>
 
         {/* ===== Stats ===== */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl"
-        >
-          {STATS.map(stat => (
-            <div
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-3xl">
+          {STATS.map((stat, i) => (
+            <motion.div
               key={stat.label}
-              className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-5
-                         hover:border-primary/50 transition-colors duration-300"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 + i * 0.12 }}
+              whileHover={{ y: -6 }}
+              className="flex flex-col justify-center items-center group relative overflow-hidden rounded-2xl p-6
+                         bg-gradient-to-br from-slate-900/80 to-slate-900/30 backdrop-blur-sm
+                         border border-slate-800 hover:border-primary/60
+                         shadow-lg shadow-black/20 hover:shadow-[0_0_35px_-10px] hover:shadow-primary/60
+                         transition-[border-color,box-shadow] duration-300"
             >
-              <span className="block text-4xl font-bold bg-gradient-to-r from-primary to-white bg-clip-text text-transparent"
-                    style={{ WebkitTextFillColor: "transparent" }}>
+              {/* شريط علوي مضيء */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent
+                           opacity-40 group-hover:opacity-100 transition-opacity duration-300"
+              />
+              {/* توهج داخلي عند المرور */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full
+                           bg-primary/25 blur-2xl opacity-0 group-hover:opacity-100
+                           transition-opacity duration-500"
+              />
+
+              <span
+                className="relative block text-4xl md:text-5xl font-bold leading-none
+                           bg-gradient-to-r from-primary to-white bg-clip-text text-transparent"
+                style={{ WebkitTextFillColor: "transparent" }}
+              >
                 {stat.value}
               </span>
-              <span className="block text-sm text-slate-400 mt-1">{stat.label}</span>
-            </div>
+              <span className="relative block text-sm font-medium tracking-wide text-slate-400
+                               group-hover:text-slate-200 mt-2 transition-colors duration-300">
+                {stat.label}
+              </span>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
