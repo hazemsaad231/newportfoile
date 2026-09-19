@@ -182,17 +182,17 @@ I built the entire front end against a REST API: routing and role-based access c
 
      {
         id: 9,
-        category: "frontend",
+        category: "fullstack",
         title: "Tadbeer Financial Indicators",
         slug: "financial-indicators",
         img: fin,
         link: "https://fin.tadbeer.sa/",
         gitHub: "",
-        role: "Front-End Developer",
+        role: "Full-Stack Developer",
         year: "2025",
         client: "Tadbeer",
         status: "Live — public sign-up",
-        skills: ["React", "Recharts", "shadcn/ui", "Tailwind", "REST API", "RTL / Arabic"],
+        skills: ["React", "Express", "Prisma", "SQL", "Recharts", "shadcn/ui", "Tailwind", "REST API", "RTL / Arabic"],
         description: `A subscription SaaS that turns a company's raw yearly figures into calculated financial indicators, benchmarks them against the sector average, and tracks how they move year over year.`,
         overview: `A financial analytics platform for business owners who have accounting data but no clear read on what it means.
 
@@ -202,7 +202,7 @@ The part that makes it useful is the comparison. Every indicator is scored again
 
 Companies on the advanced plans can group several entities into a portfolio and compare their performance side by side, with the strongest performer surfaced automatically.
 
-I built the entire front end against a REST API: authentication and role-based routing for the owner and admin dashboards, the multi-section data entry forms with their computed fields and validation, all of the charts, the sector-comparison views, the plan and subscription flows with feature gating, and export to Excel, CSV and PDF.`,
+I built the platform end to end. On the backend, an Express REST API with Prisma on top of a SQL database handles authentication, the indicator calculations, sector benchmarking, plans and subscriptions. On the front end: role-based routing for the owner and admin dashboards, the multi-section data entry forms with their computed fields and validation, all of the charts, the sector-comparison views, the plan and subscription flows with feature gating, and export to Excel, CSV and PDF.`,
         features: [
             "Guided fiscal-year data entry covering revenue, purchases, direct costs, overheads, inventory, receivables, payables, equity, loans and fixed assets",
             "Derived totals computed live as the owner types, so cost structure and overhead figures never have to be worked out by hand",
