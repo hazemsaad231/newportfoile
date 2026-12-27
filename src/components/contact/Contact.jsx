@@ -3,19 +3,15 @@ import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { Toaster, toast } from 'react-hot-toast';
-import { Mail, Phone, MapPin, Send, Copy, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Copy, Check, Loader2 } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaFacebookSquare, FaWhatsapp } from 'react-icons/fa';
 import SectionHeading from '../shared/SectionHeading';
 
-/**
- * بيانات التواصل — عدّل هنا بس.
- * أي حقل تسيبه "" بيختفي من الصفحة تلقائياً.
- */
 const CONTACT = {
-  email: '',                                  // ← حط إيميلك هنا
+  email: '',
   phone: '+20 106 258 8052',
   whatsapp: 'https://wa.me/201062588052',
-  location: '',                               // ← مثال: "Cairo, Egypt · Remote"
+  location: '',
 };
 
 const SOCIALS = [
@@ -25,12 +21,11 @@ const SOCIALS = [
   { name: 'Facebook', icon: FaFacebookSquare, href: 'https://www.facebook.com/hazem.mahisin' },
 ];
 
-const inputClasses = `w-full bg-slate-900/60 border border-slate-700 rounded-xl px-4 py-3.5
+const inputClasses = `w-full bg-white/[0.03] border border-white/[0.1] rounded-xl px-4 py-3.5
                       text-white placeholder:text-slate-500 text-sm
-                      focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25
+                      focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 focus:bg-white/[0.05]
                       transition-all duration-300`;
 
-/* كارت طريقة تواصل — بزرار نسخ لو فيه قيمة تتنسخ */
 const ContactCard = ({ icon: Icon, label, value, href, copyValue }) => {
   const [copied, setCopied] = useState(false);
 
@@ -38,6 +33,7 @@ const ContactCard = ({ icon: Icon, label, value, href, copyValue }) => {
     try {
       await navigator.clipboard.writeText(copyValue);
       setCopied(true);
+      toast.success(`${label} copied`);
       setTimeout(() => setCopied(false), 1800);
     } catch {
       toast.error('Could not copy');
@@ -45,20 +41,20 @@ const ContactCard = ({ icon: Icon, label, value, href, copyValue }) => {
   };
 
   return (
-    <div className="group flex items-center gap-4 bg-slate-900/60 border border-slate-800 rounded-2xl p-4
-                    hover:border-primary/50 transition-all duration-300">
-      <span className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center flex-shrink-0">
-        <Icon size={20} className="text-primary" />
+    <div className="group flex items-center gap-4 glass-panel-hover rounded-2xl p-4">
+      <span className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center flex-shrink-0
+                       group-hover:bg-primary/20 transition-colors duration-300">
+        <Icon size={20} className="text-primary-light" />
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
+        <p className="text-[11px] font-mono uppercase tracking-wider text-slate-500">{label}</p>
         {href ? (
           <a
             href={href}
             target={href.startsWith('http') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="text-slate-200 hover:text-primary transition-colors text-sm font-medium break-all"
+            className="text-slate-200 hover:text-primary-light transition-colors text-sm font-medium break-all"
           >
             {value}
           </a>
@@ -72,9 +68,9 @@ const ContactCard = ({ icon: Icon, label, value, href, copyValue }) => {
           type="button"
           onClick={handleCopy}
           aria-label={`Copy ${label}`}
-          className="p-2 rounded-lg text-slate-500 hover:text-primary hover:bg-slate-800 transition-colors flex-shrink-0"
+          className="p-2 rounded-lg text-slate-400 hover:text-primary-light hover:bg-white/[0.06] transition-colors flex-shrink-0"
         >
-          {copied ? <Check size={16} className="text-green-400" /> : <Copy size={16} />}
+          {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
         </button>
       )}
     </div>
@@ -93,6 +89,7 @@ function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
 
   const [nameError, setNameError] = useState(false);
   const [emailError, setEmailError] = useState(false);
@@ -103,18 +100,32 @@ function Contact() {
   const sendEmail = (e) => {
     e.preventDefault();
 
-    setNameError(name === '');
-    setEmailError(email === '');
-    setMessageError(message === '');
-    if (form.current) {
-      emailjs.sendForm("service_d4zl58r", "template_88st5sc", form.current, "4FaHP8sRoJMBOwwjc")
-        .then(() => toast.success("Email sent successfully"))
-        .catch((error) => console.error("Error sending email:", error),
-        );
-      setEmail('');
-      setMessage('');
-      setName('');
+    const isNameEmpty = name.trim() === '';
+    const isEmailEmpty = email.trim() === '';
+    const isMessageEmpty = message.trim() === '';
+
+    setNameError(isNameEmpty);
+    setEmailError(isEmailEmpty);
+    setMessageError(isMessageEmpty);
+
+    if (isNameEmpty || isEmailEmpty || isMessageEmpty || !form.current) {
+      return;
     }
+
+    setSending(true);
+    emailjs
+      .sendForm("service_d4zl58r", "template_88st5sc", form.current, "4FaHP8sRoJMBOwwjc")
+      .then(() => {
+        toast.success("Message sent successfully!");
+        setEmail('');
+        setMessage('');
+        setName('');
+      })
+      .catch((error) => {
+        console.error("Error sending email:", error);
+        toast.error("Failed to send message. Please try WhatsApp instead.");
+      })
+      .finally(() => setSending(false));
   };
 
   return (
@@ -122,21 +133,25 @@ function Contact() {
       <Toaster
         position="bottom-center"
         toastOptions={{
-          style: { background: '#0f172a', color: '#fff', border: '1px solid #1e293b' },
+          style: {
+            background: '#0c0c16',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.1)',
+            backdropFilter: 'blur(12px)',
+          },
         }}
       />
 
       <section id="contact" className="section">
         <div className="section-container">
-          {/* ===== Header ===== */}
           <SectionHeading
+            eyebrow="Get in Touch"
             title="Contact Me"
-            subtitle="Got a project waiting to be realized? Let's collaborate and make it happen."
+            subtitle="Got a project waiting to be realized? Let's collaborate and build something remarkable."
           />
 
           <div className="grid lg:grid-cols-5 gap-8">
 
-            {/* ===== Contact methods ===== */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -145,9 +160,9 @@ function Contact() {
               className="lg:col-span-2 flex flex-col gap-4"
             >
               <div className="mb-2">
-                <h2 className="text-xl font-bold text-white mb-2">Let&apos;s talk</h2>
+                <h3 className="font-display text-xl font-bold text-white mb-2">Let&apos;s talk</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">
-                  Reach out through any of these — or send a message with the form and I&apos;ll get back to you.
+                  Reach out through any of these channels — or send a message with the form and I&apos;ll get back to you promptly.
                 </p>
               </div>
 
@@ -184,30 +199,29 @@ function Contact() {
                 <ContactCard icon={MapPin} label="Location" value={CONTACT.location} />
               )}
 
-              {/* --- Socials --- */}
               <div className="mt-4">
-                <p className="text-xs uppercase tracking-wider text-slate-500 mb-3">Find me on</p>
+                <p className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-3">Find me on</p>
                 <div className="flex gap-3">
-                  {SOCIALS.map(({ name, icon: Icon, href }) => (
+                  {SOCIALS.map(({ name: socialName, icon: Icon, href }) => (
                     <motion.a
-                      key={name}
+                      key={socialName}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={name}
+                      aria-label={socialName}
                       whileHover={{ y: -4 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-12 h-12 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center
-                                 text-slate-400 hover:text-primary hover:border-primary/50 transition-colors duration-300"
+                      className="w-12 h-12 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center
+                                 text-slate-400 hover:text-white hover:border-primary/50 hover:bg-primary/15
+                                 transition-all duration-300"
                     >
-                      <Icon size={22} />
+                      <Icon size={20} />
                     </motion.a>
                   ))}
                 </div>
               </div>
             </motion.div>
 
-            {/* ===== Form ===== */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -215,14 +229,17 @@ function Contact() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="lg:col-span-3"
             >
-              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 sm:p-8
-                              shadow-2xl shadow-black/40">
-                <form onSubmit={sendEmail} ref={form} noValidate className="flex flex-col gap-5">
+              <div className="relative overflow-hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+                />
 
+                <form onSubmit={sendEmail} ref={form} noValidate className="flex flex-col gap-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="contact-name" className="block text-sm text-slate-300 mb-2">
-                        Your Name <span className="text-primary">*</span>
+                      <label htmlFor="contact-name" className="block text-sm font-medium text-slate-300 mb-2">
+                        Your Name <span className="text-primary-light">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -230,18 +247,21 @@ function Contact() {
                         type="text"
                         placeholder="What's your name?"
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (nameError) setNameError(false);
+                        }}
                         aria-invalid={nameError}
-                        className={`${inputClasses} ${nameError ? 'border-red-500/70 focus:border-red-500 focus:ring-red-500/25' : ''}`}
+                        className={`${inputClasses} ${nameError ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/25' : ''}`}
                       />
                       {nameError && (
-                        <p className="mt-1.5 text-xs text-red-400">Please enter your name</p>
+                        <p className="mt-1.5 text-xs text-rose-400">Please enter your name</p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-sm text-slate-300 mb-2">
-                        Email / Phone <span className="text-primary">*</span>
+                      <label htmlFor="contact-email" className="block text-sm font-medium text-slate-300 mb-2">
+                        Email / Phone <span className="text-primary-light">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -249,45 +269,63 @@ function Contact() {
                         type="text"
                         placeholder="How can I reach you?"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (emailError) setEmailError(false);
+                        }}
                         aria-invalid={emailError}
-                        className={`${inputClasses} ${emailError ? 'border-red-500/70 focus:border-red-500 focus:ring-red-500/25' : ''}`}
+                        className={`${inputClasses} ${emailError ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/25' : ''}`}
                       />
                       {emailError && (
-                        <p className="mt-1.5 text-xs text-red-400">Please enter your email or phone number</p>
+                        <p className="mt-1.5 text-xs text-rose-400">Please enter your email or phone number</p>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-sm text-slate-300 mb-2">
-                      Message <span className="text-primary">*</span>
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-slate-300 mb-2">
+                      Message <span className="text-primary-light">*</span>
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
                       rows={6}
-                      placeholder="Send me any inquiries or questions"
+                      placeholder="Tell me about your project, timeline, or question..."
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (messageError) setMessageError(false);
+                      }}
                       aria-invalid={messageError}
-                      className={`${inputClasses} resize-none ${messageError ? 'border-red-500/70 focus:border-red-500 focus:ring-red-500/25' : ''}`}
+                      className={`${inputClasses} resize-none ${messageError ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/25' : ''}`}
                     />
                     {messageError && (
-                      <p className="mt-1.5 text-xs text-red-400">Please enter the message</p>
+                      <p className="mt-1.5 text-xs text-rose-400">Please enter your message</p>
                     )}
                   </div>
 
                   <motion.button
                     type="submit"
-                    whileHover={{ scale: 1.015 }}
-                    whileTap={{ scale: 0.985 }}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:self-start
-                               px-8 py-3.5 rounded-full bg-primary text-white font-medium
-                               shadow-lg shadow-primary/30 hover:bg-primary/85 transition-colors duration-300"
+                    disabled={sending}
+                    whileHover={sending ? undefined : { scale: 1.02 }}
+                    whileTap={sending ? undefined : { scale: 0.98 }}
+                    className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto sm:self-start
+                               px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-purple-600
+                               text-white text-sm font-semibold border border-white/15
+                               shadow-glow-sm hover:shadow-glow transition-all duration-300
+                               disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Send Message
-                    <Send size={18} />
+                    {sending ? (
+                      <>
+                        <Loader2 size={17} className="animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <Send size={16} />
+                      </>
+                    )}
                   </motion.button>
                 </form>
               </div>

@@ -5,6 +5,7 @@ import About from './components/about/about'
 import Projects from './components/projects/projects'
 import Experience from './components/experience/experience'
 import Contact from './components/contact/Contact'
+import Footer from './components/footer/Footer'
 import ProjectDetails from './components/projects/ProjectDetails'
 import ScrollToTop from './components/shared/ScrollToTop'
 
@@ -12,11 +13,14 @@ import ScrollToTop from './components/shared/ScrollToTop'
 const HomePage = () => (
   <>
     <NavBar />
-    <Home />
-    <About />
-    <Experience />
-    <Projects />
-    <Contact />
+    <main>
+      <Home />
+      <About />
+      <Experience />
+      <Projects />
+      <Contact />
+    </main>
+    <Footer />
   </>
 )
 
