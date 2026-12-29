@@ -406,9 +406,9 @@ export default projects;
 
 export const experience = [
   {
-    "name": "Front-End Developer",
+    "name": "Full-Stack Developer",
     "title": "Tadbeer Company",
-    "text": "built responsive, user-friendly web applications. Using React.js, Tailwind CSS, and JavaScript to develop scalable components, optimize performance, and deliver engaging user experiences. Collaborating with team members to integrate APIs, ensure cross-browser compatibility, and maintain code quality.",
+    "text": "Built and shipped production full-stack web applications and dashboards using React.js, Next.js, Tailwind CSS, Node.js, Express, and SQL/MongoDB. Developed scalable components, REST APIs, and role-based systems while optimizing performance and maintaining clean code quality.",
     "date": "2025 – Present"
   },
   {

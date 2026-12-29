@@ -53,6 +53,7 @@ const NavBar = () => {
   }, [isOpen]);
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
@@ -131,8 +132,9 @@ const NavBar = () => {
           </button>
         </div>
       </nav>
+    </header>
 
-      {/* ===== Mobile menu ===== */}
+      {/* ===== Mobile menu (خارج الـ header عشان backdrop-blur ما يقصّش الـ fixed) ===== */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -142,7 +144,7 @@ const NavBar = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setIsOpen(false)}
-              className="md:hidden fixed inset-0 bg-black/75 backdrop-blur-md z-40"
+              className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[60]"
             />
 
             <motion.div
@@ -150,8 +152,8 @@ const NavBar = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="md:hidden fixed top-0 right-0 bottom-0 w-[80%] max-w-xs z-50
-                         bg-[#0a0a12]/95 backdrop-blur-2xl border-l border-white/[0.08] flex flex-col"
+              className="md:hidden fixed top-0 right-0 bottom-0 w-[80%] max-w-xs z-[70]
+                         bg-[#090912] border-l border-white/10 shadow-2xl shadow-black flex flex-col"
             >
               <div className="flex items-center justify-between px-5 py-5 border-b border-white/[0.08]">
                 <span className="font-display text-white font-semibold tracking-tight">Navigation</span>
@@ -207,7 +209,7 @@ const NavBar = () => {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 
