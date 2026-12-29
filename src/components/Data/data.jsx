@@ -4,6 +4,8 @@ import napd  from '../../assets/images/nabd.png'
 import ali  from '../../assets/images/ali.png'
 import coffee  from '../../assets/images/coffee.png';
 import tadbeer  from '../../assets/images/tadbeer.png';
+import elmad  from '../../assets/images/elmad.png';
+import taqreeb  from '../../assets/images/taqreeb.png';
 import portfoilo  from '../../assets/images/portfoilo.png';
 import atlas  from '../../assets/images/atlas.jpg';
 import fin  from '../../assets/images/fin.jpg';
@@ -100,7 +102,8 @@ export const Icons = [
  * كل المشاريع في مصفوفة واحدة.
  *
  * الحقول الأساسية:
- *   category: 'frontend' | 'fullstack'  ← دي اللي بتحدد التاب
+ *   priority: رقم أولوية العرض (1 يظهر الأول، 2 الثاني... ولو متكتبش يروح للآخر)
+ *   category: 'frontend' | 'fullstack' | 'wordpress'  ← دي اللي بتحدد التاب
  *   link:     لينك الموقع — سيبه "" لو المشروع مالوش demo
  *   gitHub:   لينك الريبو — سيبه "" لو الريبو private
  *
@@ -118,6 +121,7 @@ const projectsData = [
 
     {
         id: 8,
+        priority: 5,
         category: "frontend",
         slug: "tracking-system",
         title: "Tadbeer Tracking System",
@@ -182,6 +186,7 @@ I built the entire front end against a REST API: routing and role-based access c
 
      {
         id: 9,
+        priority: 1,
         category: "fullstack",
         title: "Tadbeer Financial Indicators",
         slug: "financial-indicators",
@@ -254,6 +259,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     /* ============ Fullstack ============ */
     {
         id: 1,
+        priority: 4,
         category: "fullstack",
         title: "Atlas Jeddah",
         img: atlas,
@@ -264,6 +270,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     },
       {
         id: 10,
+        priority: 3,
         category: "frontend",
         title: "Tadbeer Website",
         img: tadbeer,
@@ -273,7 +280,30 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
         description: `A professional website for Tadbeer Company, built with Next.js. It features a modern design, showcasing the company's services, team, and contact information to attract potential clients.`,
     },
     {
+        id: 13,
+        priority: 6,
+        category: "frontend",
+        title: "Elmad Educational Platform",
+        img: elmad,
+        link: "https://elmad.sa/",
+        gitHub: "",
+        skills: ["HTML", "CSS", "JavaScript", "RTL / Arabic", "Responsive UI"],
+        description: `An Arabic educational action-research and professional training platform for Elmad Center, built with HTML, CSS, and JavaScript. Features a clean RTL interface, course and consultation search, guided research stage filters, and responsive layouts across all devices.`,
+    },
+    {
+        id: 14,
+        priority: 7,
+        category: "wordpress",
+        title: "Taqrib Platform",
+        img: taqreeb,
+        link: "https://taqreebye.com/",
+        gitHub: "",
+        skills: ["WordPress", "RTL / Arabic", "Responsive UI", "CMS"],
+        description: `A WordPress portal dedicated to charitable associations and seasonal humanitarian initiatives in Yemen. Features an associations directory, project showcases, association submission workflows, and a full Arabic RTL responsive experience.`,
+    },
+    {
         id: 2,
+        priority: 2,
         category: "fullstack",
         title: "Nabd Alsahal",
         img: napd,
@@ -284,6 +314,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     },
     {
         id: 3,
+        priority: 9,
         category: "fullstack",
         title: "Book store",
         img: bookStore,
@@ -294,6 +325,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     },
            {
         id: 4,
+        priority: 10,
         category: "fullstack",
         title: "Rent cars",
         img: rentCar,
@@ -304,6 +336,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     },
         {
         id: 5,
+        priority: 8,
         category: "fullstack",
         title: "Platform Portfolio",
         img: portfoilo,
@@ -321,6 +354,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
   
     {
         id: 11,
+        priority: 11,
         category: "frontend",
         title: "family of mohammed ali",
         img: ali,
@@ -331,6 +365,7 @@ I built the platform end to end. On the backend, an Express REST API with Prisma
     },
     {
         id: 12,
+        priority: 12,
         category: "frontend",
         title: "Bean Scene Coffee",
         img: coffee,
@@ -350,10 +385,14 @@ const slugify = (text) =>
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
 
-export const projects = projectsData.map(project => ({
-    ...project,
-    slug: project.slug || slugify(project.title),
-}));
+export const projects = projectsData
+    .map((project, index) => ({
+        ...project,
+        priority: project.priority ?? 999,
+        _order: index,
+        slug: project.slug || slugify(project.title),
+    }))
+    .sort((a, b) => a.priority - b.priority || a._order - b._order);
 
 /** المشروع بيبقى ليه صفحة تفاصيل لو فيه شرح مطوّل أو صور */
 export const hasDetails = (project) =>

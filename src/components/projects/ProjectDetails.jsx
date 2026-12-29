@@ -71,7 +71,7 @@ const ProjectDetails = () => {
     { label: 'Year', value: project.year },
     { label: 'Client', value: project.client },
     { label: 'Status', value: project.status },
-    { label: 'Type', value: project.category === 'fullstack' ? 'Full Stack' : 'Frontend' },
+    { label: 'Type', value: project.category === 'fullstack' ? 'Full Stack' : project.category === 'wordpress' ? 'WordPress' : 'Frontend' },
   ].filter(row => row.value);
 
   return (
@@ -125,7 +125,7 @@ const ProjectDetails = () => {
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider
                            bg-primary/10 text-primary-light border border-primary/25">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            {project.category === 'fullstack' ? 'Full Stack' : 'Frontend'}
+            {project.category === 'fullstack' ? 'Full Stack' : project.category === 'wordpress' ? 'WordPress' : 'Frontend'}
           </span>
 
           <h1 className="font-display mt-4 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white capitalize">

@@ -20,12 +20,18 @@ const CATEGORY = {
     dot: 'bg-sky-400',
     badge: 'bg-sky-500/20 text-sky-200 border-sky-400/45',
   },
+  wordpress: {
+    label: 'WordPress',
+    dot: 'bg-cyan-400',
+    badge: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45',
+  },
 };
 
 const FILTERS = [
   { id: 'all', label: 'All Projects' },
   { id: 'fullstack', label: 'Full Stack' },
   { id: 'frontend', label: 'Frontend' },
+  { id: 'wordpress', label: 'WordPress' },
   { id: 'case-study', label: 'Case Studies' },
 ];
 
@@ -242,137 +248,6 @@ ProjectCard.propTypes = {
   index: PropTypes.number.isRequired,
 };
 
-const FeaturedProjectBanner = ({ item }) => {
-  const category = CATEGORY[item.category] ?? CATEGORY.fullstack;
-  const galleryCount = item.gallery?.length || 0;
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5 }}
-      className="group relative rounded-3xl overflow-hidden mb-8
-                 bg-gradient-to-br from-[#10101d]/90 via-[#0b0b14]/90 to-[#090910]/90
-                 backdrop-blur-2xl border border-white/[0.1]
-                 shadow-[0_18px_60px_rgba(0,0,0,0.6)]
-                 hover:border-primary/50 transition-all duration-500"
-    >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-70"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/20 blur-[100px]
-                   opacity-60 group-hover:opacity-100 transition-opacity duration-500"
-      />
-
-      <div className="grid lg:grid-cols-12 gap-0 items-stretch">
-        <div className="lg:col-span-6 relative overflow-hidden min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] bg-[#08080f]">
-          <img
-            src={item.img}
-            alt={item.title}
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0b0b14] via-transparent to-transparent opacity-90 lg:opacity-70" />
-
-          <div className="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold
-                             bg-gradient-to-r from-primary to-purple-600 text-white shadow-glow-sm">
-              <Sparkles size={12} />
-              Featured Case Study
-            </span>
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md ${category.badge}`}>
-              {category.label}
-            </span>
-          </div>
-
-          {galleryCount > 0 && (
-            <span className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl
-                             text-xs font-mono bg-black/70 text-slate-200 border border-white/15 backdrop-blur-md">
-              <Images size={13} className="text-primary-light" />
-              {galleryCount} gallery screens
-            </span>
-          )}
-        </div>
-
-        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400 mb-3">
-            {item.client && <span className="text-primary-light">{item.client}</span>}
-            {item.client && item.year && <span className="text-slate-600">•</span>}
-            {item.year && <span>{item.year}</span>}
-            {item.role && (
-              <>
-                <span className="text-slate-600">•</span>
-                <span>{item.role}</span>
-              </>
-            )}
-          </div>
-
-          <h3 className="text-2xl sm:text-3xl font-bold text-white capitalize leading-tight group-hover:text-primary-light transition-colors">
-            <Link to={`/project/${item.slug}`}>{item.title}</Link>
-          </h3>
-
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            {item.description}
-          </p>
-
-          {item.skills?.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2">
-              {item.skills.slice(0, 6).map((skill) => (
-                <span
-                  key={skill}
-                  className="px-3 py-1 rounded-lg text-xs font-medium
-                             bg-primary/10 text-purple-200 border border-primary/25"
-                >
-                  {skill}
-                </span>
-              ))}
-              {item.skills.length > 6 && (
-                <span className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.05] text-slate-400 border border-white/[0.08]">
-                  +{item.skills.length - 6}
-                </span>
-              )}
-            </div>
-          )}
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to={`/project/${item.slug}`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full
-                         bg-gradient-to-r from-primary to-purple-600 text-white text-sm font-semibold
-                         border border-white/15 shadow-glow-sm hover:shadow-glow transition-all duration-300"
-            >
-              Read Full Case Study
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </Link>
-
-            {item.link && (
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full
-                           bg-white/[0.05] border border-white/[0.12] text-white text-sm font-semibold
-                           hover:bg-white/[0.1] hover:border-primary/50 transition-all duration-300"
-              >
-                Live Site
-                <ExternalLink size={15} />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
-
-FeaturedProjectBanner.propTypes = {
-  item: PropTypes.object.isRequired,
-};
-
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [showAll, setShowAll] = useState(false);
@@ -383,26 +258,12 @@ const Projects = () => {
     return projects.filter((p) => p.category === activeFilter);
   }, [activeFilter]);
 
-  const featuredProject = useMemo(() => {
-    if (activeFilter !== 'all') return null;
-    return (
-      projects.find((p) => p.category === 'fullstack' && hasDetails(p)) ||
-      projects.find(hasDetails) ||
-      null
-    );
-  }, [activeFilter]);
+  const visibleProjects = useMemo(() => {
+    return showAll ? filteredProjects : filteredProjects.slice(0, INITIAL_GRID_COUNT);
+  }, [filteredProjects, showAll]);
 
-  const gridProjects = useMemo(() => {
-    const list = featuredProject
-      ? filteredProjects.filter((p) => p.id !== featuredProject.id)
-      : filteredProjects;
-    return showAll ? list : list.slice(0, INITIAL_GRID_COUNT);
-  }, [filteredProjects, featuredProject, showAll]);
-
-  const totalGridCount = featuredProject
-    ? filteredProjects.length - 1
-    : filteredProjects.length;
-  const hasMore = totalGridCount > INITIAL_GRID_COUNT;
+  const totalCount = filteredProjects.length;
+  const hasMore = totalCount > INITIAL_GRID_COUNT;
 
   const getCount = (id) => {
     if (id === 'all') return projects.length;
@@ -459,14 +320,12 @@ const Projects = () => {
           </div>
         </div>
 
-        {featuredProject && <FeaturedProjectBanner item={featuredProject} />}
-
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <AnimatePresence mode="popLayout">
-            {gridProjects.map((item, index) => (
+            {visibleProjects.map((item, index) => (
               <ProjectCard key={item.id} item={item} index={index} />
             ))}
           </AnimatePresence>
@@ -499,7 +358,7 @@ const Projects = () => {
                 </>
               ) : (
                 <>
-                  Show All Projects ({totalGridCount})
+                  Show All Projects ({totalCount})
                   <ChevronDown size={17} />
                 </>
               )}
